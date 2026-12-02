@@ -1,0 +1,41 @@
+// Q.1 Create react application to demonstrate concept of virtual DOM by comparing traditional DOM vs react rendering through a counter example.
+// (Note: Code body was missing in the attached PDF; added standard React Virtual DOM vs Traditional DOM counter example)
+
+import React, { useState } from "react";
+
+function VirtualDomDemo() {
+  const [reactCount, setReactCount] = useState(0);
+
+  function updateTraditionalDom() {
+    const el = document.getElementById("trad-count");
+    el.innerText = Number(el.innerText) + 1;
+  }
+
+  return (
+    <div>
+      <h2>Virtual DOM vs Traditional DOM</h2>
+
+      <div>
+        <h3>React Virtual DOM Counter</h3>
+        <p>Count: {reactCount}</p>
+        <button onClick={() => setReactCount(reactCount + 1)}>
+          Increment React State
+        </button>
+      </div>
+
+      <hr />
+
+      <div>
+        <h3>Traditional Real DOM Counter</h3>
+        <p>
+          Count: <span id="trad-count">0</span>
+        </p>
+        <button onClick={updateTraditionalDom}>
+          Increment Real DOM
+        </button>
+      </div>
+    </div>
+  );
+}
+
+export default VirtualDomDemo;
